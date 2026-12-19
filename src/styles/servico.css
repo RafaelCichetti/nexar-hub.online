@@ -1,0 +1,30 @@
+.abertura-servico{
+  padding:clamp(116px,11vw,180px) var(--margem) clamp(68px,7vw,112px);
+  text-align:center;color:var(--tinta);
+  background:linear-gradient(#dfedffac,#eef6ffed 68%,white),url('/img/k2-nuvens.jpg') 50% 38%/cover
+}
+.abertura-servico .assinatura{font-size:26px}
+.servico h1{font-size:clamp(46px,6.6vw,102px);max-width:19ch;margin:32px auto 24px;letter-spacing:-.04em}
+.abertura-servico p{margin:0 auto;max-width:58ch;text-wrap:balance;font-size:clamp(17px,1.45vw,21px)}
+.servico .botao{margin-top:28px}
+.conteudo,.relacionados{width:min(1120px,100% - 2 * var(--margem));margin:auto}
+.conteudo{display:grid;grid-template-columns:42% 1fr;column-gap:9%}
+.conteudo>*{border-top:1px solid var(--linha-forte);padding:50px 0}
+.conteudo h2{font-size:clamp(34px,3.3vw,52px);text-wrap:pretty}
+.conteudo h3{font-size:clamp(25px,2vw,33px);margin-bottom:14px;line-height:1.12;text-wrap:pretty}
+.conteudo p:not(.rotulo){font-size:clamp(16px,1.28vw,19px);line-height:1.68}
+.conteudo .rotulo{margin-bottom:18px}
+.conteudo p+p{margin-top:18px}
+.conteudo p+h3{margin-top:32px}
+.relacionados{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--linha-forte);padding:30px 0 90px}
+.relacionados a{color:var(--acento-forte);font-weight:550}
+.relacionados a:hover{text-decoration:underline}
+@media(max-width:760px){
+ .conteudo{grid-template-columns:1fr}
+ .conteudo>:nth-child(odd){padding:34px 0 20px}
+ .conteudo>:nth-child(even){border:none;padding:0 0 38px}
+ .relacionados{flex-direction:column;padding-bottom:54px}
+ .servico h1{font-size:clamp(34px,10vw,56px)}
+}
+
+html{scrollbar-width:auto}html::-webkit-scrollbar{display:block}

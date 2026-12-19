@@ -1,0 +1,81 @@
+/* Nexar Hub: as cores, as fontes e as unidades. Trocar a marca começa aqui.
+   As cores são papéis, nunca nomes de cor: trocar de paleta é mexer só neste arquivo (ou no ?tema= do index.html). */
+:root {
+  /* paleta "céu" (padrão) */
+  --fundo: #ffffff; /* página, toda branca; é também a cor em que as imagens em pixel se desfazem */
+  --fundo-2: #f2f5fb; /* faixas e cards apagados sobre a página */
+  --tinta: #0d1830; /* títulos e texto forte */
+  --apoio: #47536b; /* texto corrido */
+  --suave: #7d889d; /* rótulos, legendas, placeholder */
+  --linha: #dde3ed; /* fios e bordas */
+  --linha-forte: #c2cbd9;
+  --acento: #1f66e5; /* botão principal, aba ativa, links */
+  --acento-forte: #1450bd; /* hover e clique do acento */
+  --acento-claro: #e5eefd; /* fundo de selo e de item ativo */
+  --sobre-acento: #ffffff;
+  --cartao: #ffffff; /* cards de interface */
+  --escuro: #0a1328; /* seção escura ("como funciona") */
+  --escuro-2: #121e3b;
+  --escuro-linha: #24335a;
+  --escuro-texto: #9fb0d0;
+
+  /* os oito tons do pixel (shader do hero e imagens das seções), do mais claro ao mais escuro */
+  --px-0: #ffffff;
+  --px-1: #e2edfc;
+  --px-2: #b0d0f6;
+  --px-3: #6fa5ed;
+  --px-4: #3a78df;
+  --px-5: #1e4ea6;
+  --px-6: #6c7b98;
+  --px-7: #17223d;
+
+  /* Source Serif 4 (OFL) no tamanho óptico de display: serifa de corte seco, sem nada arredondado */
+  --serifa: 'Source Serif 4 Variable', 'Iowan Old Style', Georgia, serif;
+  /* Schibsted Grotesk (OFL): a letra da interface e do texto corrido */
+  --grotesca: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  /* Caveat (OFL): só a anotação à mão da seção de ação */
+  --mao: 'Caveat Variable', 'Bradley Hand', cursive;
+
+  /* curvas da marca (iguais às do motion/ease.js) */
+  --curva: cubic-bezier(0.16, 1, 0.3, 1);
+  --curva-io: cubic-bezier(0.83, 0, 0.17, 1);
+  --rapido: 0.18s;
+  --medio: 0.42s;
+
+  /* tamanho da célula do pixel, em px de CSS (o shader arredonda para px inteiros da tela) */
+  --celula: 3;
+
+  /* unidade de cena (hero e fecho): desenhado em 1440 × 900, cabe na tela pelos dois lados */
+  --u: min(100vw / 1440, 100svh / 900);
+  /* unidade de seção (docs/escala.md): 1 px de design é 1 px de verdade a partir de 1280 e só encolhe abaixo */
+  --su: min(1px, 100vw / 1280);
+  --margem: calc(40 * var(--su));
+  --conteudo: 1200px;
+  --folga: calc(140 * var(--su)); /* entre seções */
+}
+
+@media (max-width: 760px) {
+  :root {
+    --u: min(100vw / 390, 100svh / 760);
+    --su: min(1px, 100vw / 390);
+    --margem: 20px;
+    --folga: 88px;
+    --celula: 2.67;
+  }
+}
+
+/* paletas trocáveis por ?tema= (o script do <head> põe a classe no <html>) */
+html.tema-anil {
+  --fundo: #ffffff; --fundo-2: #f1f1fb; --tinta: #14123a; --apoio: #4c4a72; --suave: #8583a6;
+  --linha: #e1e0f0; --linha-forte: #c8c6e0; --acento: #4b3fe0; --acento-forte: #3529b8; --acento-claro: #ebe9fd;
+  --escuro: #0f0c2b; --escuro-2: #1a1640; --escuro-linha: #2e2964; --escuro-texto: #aaa6d6;
+  --px-0: #ffffff; --px-1: #ebe8fd; --px-2: #c5bdf6; --px-3: #8f82ec; --px-4: #5b49dc; --px-5: #3424a0;
+  --px-6: #77739a; --px-7: #1b163f;
+}
+html.tema-mar {
+  --fundo: #ffffff; --fundo-2: #eff6f6; --tinta: #08232a; --apoio: #3f5a60; --suave: #7b9196;
+  --linha: #dbe8e9; --linha-forte: #bdd2d4; --acento: #0a7f8c; --acento-forte: #076570; --acento-claro: #e0f2f3;
+  --escuro: #06191e; --escuro-2: #0d262c; --escuro-linha: #1b3e45; --escuro-texto: #93b6bb;
+  --px-0: #ffffff; --px-1: #e0f3f2; --px-2: #a9dcdc; --px-3: #5fbcc0; --px-4: #22939d; --px-5: #0f5f6b;
+  --px-6: #688a8e; --px-7: #0f2a30;
+}

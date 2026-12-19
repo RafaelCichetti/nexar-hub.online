@@ -1,0 +1,15 @@
+/* Manifesto: o parágrafo grande em serifa que acende do cinza para a tinta, palavra por palavra, ao passar pelo meio
+   da tela (cada palavra troca por tempo, não pelo scroll) */
+.manifesto { padding-top: calc(150 * var(--su)); padding-bottom: calc(150 * var(--su)); }
+.manifesto__texto {
+  max-width: 19em; font: 400 calc(56 * var(--su))/1.12 var(--serifa); font-variation-settings: 'opsz' 60;
+  letter-spacing: -0.03em; color: var(--tinta); text-wrap: pretty;
+}
+.manifesto__texto .p { color: #b7bfcd; transition: color 0.6s var(--curva); }
+.manifesto__texto .p.is-on { color: var(--tinta); }
+
+@media (max-width: 760px) {
+  .manifesto { padding-top: 96px; padding-bottom: 96px; }
+  .manifesto__texto { font-size: 32px; line-height: 1.16; }
+}
+.manifesto__texto .p{color:#606f83}

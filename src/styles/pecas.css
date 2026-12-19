@@ -1,0 +1,60 @@
+/* Peças que se repetem nas seções: imagem em pixel, cartões de interface, selos, chips, chaves e o topo dividido
+   (título à esquerda, parágrafo à direita). Tudo de canto vivo. */
+
+/* imagem em pixel (gl/pixel.js): o canvas tem o tamanho exato da grade e é cortado pela caixa */
+.pixel { position: relative; overflow: hidden; background: var(--px-1); isolation: isolate; }
+.pixel__canvas { position: absolute; left: 0; top: 0; z-index: -1; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+.topo-dividido { display: flex; justify-content: space-between; align-items: flex-end; gap: calc(48 * var(--su)); margin-bottom: calc(52 * var(--su)); }
+.topo-dividido h2 { font-size: calc(60 * var(--su)); max-width: 11.5em; margin-top: 18px; }
+.topo-dividido__desc { max-width: 31em; font-size: 17px; line-height: 1.6; color: var(--apoio); }
+.topo-dividido__lado { display: grid; gap: 24px; justify-items: start; max-width: 31em; }
+.rotulo--claro { color: #fff; }
+.rotulo--acento { color: var(--acento); text-transform: uppercase; letter-spacing: 0.06em; font-size: 13px; }
+
+.cartao-ui {
+  background: var(--cartao); color: var(--tinta); text-align: left;
+  box-shadow: 0 0 0 1px rgba(13, 24, 48, 0.07), 0 24px 48px -28px rgba(13, 24, 48, 0.45);
+}
+.cartao-ui__topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 500 13px/1 var(--grotesca); color: var(--suave); }
+
+.selo {
+  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px;
+  background: var(--acento-claro); color: var(--acento); font: 600 12px/1 var(--grotesca); white-space: nowrap;
+}
+.selo svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
+.selo--acento { background: var(--acento); color: var(--sobre-acento); }
+
+.chip {
+  display: inline-flex; align-items: center; height: 32px; padding: 0 12px;
+  font: 500 13px/1 var(--grotesca); color: var(--tinta); box-shadow: inset 0 0 0 1px var(--linha-forte);
+  transition: background-color var(--rapido) var(--curva), box-shadow var(--rapido) var(--curva), color var(--rapido) var(--curva);
+}
+.chip--cheio { background: var(--acento); color: var(--sobre-acento); box-shadow: none; }
+@media (hover: hover) {
+  html:not(.is-scrolling) button.chip:hover { box-shadow: inset 0 0 0 1px var(--acento); color: var(--acento); }
+  html:not(.is-scrolling) button.chip--cheio:hover { background: var(--acento-forte); color: var(--sobre-acento); }
+}
+button.chip:active { transform: translateY(1px); }
+
+.tag { font: 500 12px/1 var(--grotesca); font-style: normal; padding: 5px 7px; color: var(--tinta); box-shadow: inset 0 0 0 1px currentColor; white-space: nowrap; }
+.tag--cheia { background: #fff; color: var(--tinta); box-shadow: none; }
+.tag--vazia { box-shadow: none; opacity: 0.8; }
+
+/* chave liga/desliga quadrada */
+.chave {
+  position: relative; flex: none; width: 36px; height: 20px; background: var(--linha-forte);
+  transition: background-color var(--medio) var(--curva);
+}
+.chave i { position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; background: #fff; transition: transform var(--medio) var(--curva); }
+.chave[aria-checked='true'] { background: var(--acento); }
+.chave[aria-checked='true'] i { transform: translateX(16px); }
+@media (hover: hover) { html:not(.is-scrolling) .chave:hover { filter: brightness(1.08); } }
+.chave:active i { width: 18px; }
+.chave[aria-checked='true']:active i { transform: translateX(12px); }
+
+@media (max-width: 760px) {
+  .topo-dividido { flex-direction: column; align-items: flex-start; gap: 18px; margin-bottom: 32px; }
+  .topo-dividido h2 { font-size: 38px; }
+  .topo-dividido__desc { font-size: 16px; }
+}

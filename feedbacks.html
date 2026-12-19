@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Feedbacks e depoimentos de clientes | Nexar Hub</title>
+  <meta name="description" content="Leia os depoimentos de clientes da Nexar Hub sobre sistemas sob medida, automação e gestão empresarial. Compartilhe também sua experiência.">
+  <!-- @seo -->
+  <link rel="icon" href="./icon.png">
+  <link rel="stylesheet" href="/src/styles/site.css">
+  <link rel="stylesheet" href="/src/styles/feedbacks.css">
+</head>
+<body>
+  <!-- @secao nav -->
+  <main class="feedbacks">
+    <div class="intro">
+      <a href="./" aria-label="Nexar Hub, voltar ao início"><!-- @secao marca --></a>
+      <h1>Feedbacks</h1>
+      <p>Como é trabalhar com a Nexar?</p>
+      <p>Conheça a experiência de quem usa nossos sistemas no dia a dia. Já fez um projeto com a gente? Conte como foi.</p>
+      <a class="botao" id="opinar" hidden>Enviar feedback <span aria-hidden="true">↗</span></a>
+      <small id="canal" hidden>Você pode revisar a mensagem no WhatsApp.</small>
+    </div>
+    <div class="mural">
+      <div class="legenda">
+        <p id="status" class="rotulo">50 depoimentos de clientes</p>
+        <div class="controles">
+          <button type="button" id="pause" aria-controls="parede" hidden>Pausar</button>
+          <button type="button" id="modo" aria-controls="parede" hidden>Ver lista</button>
+        </div>
+      </div>
+      <section id="parede" class="t3d-root lista" tabindex="0" aria-labelledby="status">
+        <div class="relatos"><!-- @secao depoimentos --></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="leitura" aria-labelledby="autor" aria-describedby="cargo relato">
+    <div class="leitura-conteudo">
+      <button type="button" id="fechar" aria-label="Fechar depoimento" autofocus>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <header>
+        <span id="inicial" aria-hidden="true"></span>
+        <div><h2 id="autor"></h2><p id="cargo"></p></div>
+      </header>
+      <blockquote id="relato"></blockquote>
+    </div>
+  </dialog>
+  <!-- @secao rodape -->
+  <script type="module" src="/src/feedbacks.js"></script>
+</body>
+</html>

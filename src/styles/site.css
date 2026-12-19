@@ -1,0 +1,18 @@
+/* Folha única do site, ligada no <head> do index.html, que segura a primeira pintura até ela chegar (importada pelo
+   JS, no dev do Vite ela só entrava depois dos módulos e a página aparecia crua por um instante). */
+@import '@fontsource-variable/source-serif-4/opsz.css';
+@import '@fontsource-variable/schibsted-grotesk/index.css';
+@import '@fontsource-variable/caveat/index.css';
+@import './tokens.css';
+@import './base.css';
+@import './vidro.css';
+@import '../sections/nav.css';
+@import './pecas.css';
+@import '../sections/hero.css';
+@import '../sections/prova.css';
+@import '../sections/pesquisa.css';
+@import '../sections/como.css';
+@import '../sections/manifesto.css';
+@import '../sections/acao.css';
+@import '../sections/rodape.css';
+

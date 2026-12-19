@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Criação de sites e sistemas sob medida em São Paulo | Nexar Hub</title>
+  <meta name="description" content="Criação e reformulação de sites profissionais, landing pages, sistemas web e automações para empresas. Converse com a Nexar Hub sobre seu projeto.">
+  <!-- @seo -->
+  <link rel="icon" href="./icon.png">
+  <!-- primeira pintura: nunca a página crua. Até o JS montar a abertura, o hero é um bloco só da cor média do céu
+       (o primeiro degrau da imagem em pixel) e o texto espera escondido. Se o JS não subir em 4 s, tudo aparece. -->
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add('js');
+      var tema = (location.search.match(/[?&]tema=([\w-]+)/) || [])[1];
+      if (tema && tema !== 'ceu') r.classList.add('tema-' + tema);
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var pronto = /[?&]pronto\b/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash.length > 1;
+      if (!pronto) {
+        r.classList.add('abertura');
+        function skipEarly() {
+          if (!r.classList.contains('abertura-viva')) r.classList.remove('abertura');
+        }
+        ['wheel','touchstart','keydown'].forEach(function(t){ addEventListener(t, skipEarly, {once:true,passive:true}); });
+        setTimeout(function () { if (!window.__nexar) r.classList.remove('abertura'); }, 4000);
+      }
+    })();
+  </script>
+  <style>
+    html { background: #ffffff; }
+    body { margin: 0; }
+    .hero { background: #8aaac6; }
+    /* nada transiciona até a página assentar (senão peças com transição nascem visíveis e somem no 1º quadro) */
+    html:not(.assentou) *, html:not(.assentou) ::before, html:not(.assentou) ::after { transition: none !important; }
+    /* O texto entra com o CSS, sem esperar pelo vídeo ou pelos módulos. */
+    @keyframes aparecer {from {opacity:.1;transform:translateY(16px)}}
+    .abertura .hero__miolo > * {animation:aparecer .68s ease-out backwards}
+    .abertura .hero__titulo {animation-delay:60ms}
+    .abertura .hero__sub {animation-delay:110ms}
+    .abertura .explorar {animation-delay:170ms}
+    .abertura .nav {animation:aparecer .6s ease-out backwards}
+  </style>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2">
+  <link rel="stylesheet" href="/src/styles/site.css">
+  <link rel="preload" as="image" href="./img/ceu-poster.jpg" fetchpriority="high">
+</head>
+<body>
+  <!-- @secao nav -->
+  <main>
+    <!-- @secao hero -->
+    <!-- @secao prova -->
+    <!-- @secao pesquisa -->
+    <!-- @secao como -->
+    <!-- @secao manifesto -->
+    <!-- @secao acao -->
+  </main>
+  <!-- @secao rodape -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

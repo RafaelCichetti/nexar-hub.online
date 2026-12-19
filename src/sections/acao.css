@@ -1,0 +1,11 @@
+.acao{padding-bottom:var(--folga);scroll-margin-top:0}
+.acao__visual{display:grid;place-items:center;padding:84px 22px;grid-template-columns:minmax(0,1fr)}
+.revisao{width:min(100%,680px);padding:48px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.revisao h2{font-size:clamp(36px,4.1vw,56px);margin-bottom:8px}
+.revisao label{display:grid;gap:5px;font-weight:500;font-size:15px;grid-template-columns:minmax(0,1fr)}
+.revisao :is(select,input,textarea){width:100%;font-size:16px;font-weight:400;background:white;resize:vertical;padding:10px;border:1px solid var(--linha-forte);border-radius:0}
+.enviar{display:flex;align-items:center;gap:18px}
+.enviar span{font:500 25px/1 var(--mao);transform:rotate(-5deg);color:var(--acento-forte);display:flex;align-items:center;gap:8px}
+.enviar span:before{content:"";width:48px;height:22px;border-bottom:2px dashed currentColor;border-radius:50%}
+#aviso{font-size:14px;color:var(--apoio)}
+@media(max-width:760px){.acao{padding-inline:0}.acao__visual{padding:78px 14px 48px}.revisao{padding:24px 18px}.enviar span{display:none}.enviar button{width:100%}}
